@@ -24,7 +24,7 @@ header {
 
  header img{
 
-  width: 110px;   
+  width: 76px;   
   height: auto;  
   border-radius: 40px;
   box-shadow:3px 3px 3px rgb(223, 156, 156); 
@@ -39,7 +39,7 @@ header {
 
 }
 body{
-     background-image: url("aviso.png");
+     background-image: url("/IMG/aviso.png");
     margin: 0;
     display: flex;
     flex-direction: column;

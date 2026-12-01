@@ -24,14 +24,14 @@ header{
 
  header img{
 
-  width: 110px;   
+  width: 76px;   
   height: auto;  
   border-radius: 40px;
   box-shadow:3px 3px 3px rgb(223, 156, 156); 
 }
 
 body{
-     background-image: url("ddd.jpg");
+     background-image: url("/IMG/ddd.jpg");
     margin: 0;
 }
 i {
