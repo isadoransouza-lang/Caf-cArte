@@ -10,12 +10,12 @@ let peq = ["Bebida curta e intensa, feita sob alta pressão. Tem sabor forte e m
 "Expresso com um toque de leite ou espuma. Mantém o sabor forte, mas um pouco suavizado.", "Servido frio com gelo, é refrescante e pode ser adoçado ou combinado com leite.",
 "Sobremesa italiana com uma bola de sorvete (geralmente baunilha) “afogada” em café expresso quente.", "O café da sua preferencia com um delicioso pão de queijo.", 
 "Um delicioso macchiato com um torta de frango incrivel."];
-let preco = ["R$ 4,00 a R$ 8,00", "R$5,00 a R$ 10,00", "R$8,00 a R$ 15,00", "R$7,00 a R$ 14,00", "R$10,00 a R$ 18,00", "R$R$ 7,00 a R$ 12,00",
-    "R$8,00 a R$ 16,00", "R$ 12,00 a R$ 20,00", "R$ 15,00 a R$ 17,00", "R$ 25,00 a R$ 32,00"
-];
+let preco = [4, 5, 8, 7, 10, 7, 8, 12, 15, 25];
 let compra = ["A vista no pix ou cartão", "A vista no pix ou cartão", "A vista no pix ou cartão", "A vista no pix ou cartão", 
     "A vista no pix ou cartão","A vista no pix ou cartão", "A vista no pix ou cartão", "A vista no pix ou cartão", "A vista no pix ou cartão", "A vista no pix ou cartão"];
 let i 
+let carrinho = [];
+let total = 0;
 function criarCard() {
     let conta = document.querySelector('.conta');
 
@@ -27,9 +27,48 @@ function criarCard() {
             <p class="Preço">${preco[i]}</p>
             <p class="Preço-pagamento">${compra[i]}</p>
 
-            <button type="button">Comprar</button>
+            <input type="number" id="qtd${i}" value="1" min="1">
+
+            <button type="button" onclick="comprar(${i})">Comprar</button>
 
         </div>`
     }
 }
+
+function comprar(i) {
+    let quantidade = Number(document.getElementById("qtd" + i).value);
+
+    if (quantidade < 1) {
+        alert("Escolha uma quantidade válida!");
+        return;
+    }
+
+    carrinho.push({
+        nome: texto[i],
+        quantidade: quantidade,
+        valor: preco[i] * quantidade
+    });
+
+    mostrarCarrinho();
+}
+
+function mostrarCarrinho() {
+    let lista = document.getElementById("carrinho");
+    lista.innerHTML = "";
+    total = 0;
+
+    for (let i = 0; i < carrinho.length; i++) {
+        lista.innerHTML += `
+            <p>${carrinho[i].nome} - 
+            Quantidade: ${carrinho[i].quantidade} - 
+            R$ ${carrinho[i].valor.toFixed(2).replace(".", ",")}</p>
+        `;
+
+        total += carrinho[i].valor;
+    }
+
+    document.getElementById("total").innerHTML =
+        "Total da compra: R$ " + total.toFixed(2).replace(".", ",");
+}
+
 criarCard()
