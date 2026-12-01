@@ -62,6 +62,7 @@ function mostrarCarrinho() {
             <p>${carrinho[i].nome} - 
             Quantidade: ${carrinho[i].quantidade} - 
             R$ ${carrinho[i].valor.toFixed(2).replace(".", ",")}</p>
+            
         `;
 
         total += carrinho[i].valor;
