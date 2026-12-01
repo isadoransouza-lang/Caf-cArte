@@ -83,15 +83,16 @@ button{
     margin-top: 10px;
     margin-left: 30px;
     border-radius: 10px;
-    background-color: #D49B41;
+    background-color: #550101;
     box-shadow: 2px 2px 2px rgb(145, 196, 240);
     border-color: none;
     font-weight: bold;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     margin-left: 25%;
+    color: whitesmoke;
 }
 button:hover{
-    background-color: rgba(241, 6, 6, 0.568);
+    background-color: rgba(248, 102, 102, 0.568);
 }
 
 header {
